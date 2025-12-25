@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: celebrity-lookalike-finder
+    env: python
+    plan: free
+    pythonVersion: 3.10
+    buildCommand: "pip install --no-cache-dir -r requirements.txt"
+    startCommand: "streamlit run celebrity_finder.py --server.port=8501 --server.address=0.0.0.0"
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
